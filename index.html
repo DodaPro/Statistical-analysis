@@ -759,14 +759,59 @@
         .topbar .brand { font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       }
     </style>
+  <style>
+      /* ===== تحسينات هدوء ووضوح (شكل فقط — مفيش تغيير في المحتوى) ===== */
+      .topbar { box-shadow: none; border-bottom: 1px solid var(--line); }
+      .topbar .brand { font-weight: 700; }
+      .ibtn {
+        width: auto;
+        height: 32px;
+        padding: 0 11px;
+        background: transparent;
+        color: var(--txt);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        font-family: inherit;
+      }
+      .ibtn:hover { border-color: var(--pri); color: var(--pri); }
+      h1.pg { font-size: 17px; color: var(--txt); font-weight: 700; }
+      .card { box-shadow: none; border-radius: 12px; padding: 14px 16px; }
+      .qno {
+        background: transparent;
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 12px;
+        border-radius: 0;
+        padding: 0;
+        margin-left: 6px;
+      }
+      .qtext { font-weight: 700; font-size: 15.5px; line-height: 1.9; }
+      .opt { border-width: 1px; border-radius: 9px; background: var(--card); }
+      .bigbtn { border-width: 1px; border-radius: 11px; font-weight: 600; font-size: 14.5px; padding: 12px 14px; }
+      .bigbtn .ic { display: none; }
+      .tbtn, .seg button, .chip, .explain-link { border-width: 1px; }
+      .notebox, .hintbox, .ansbox { box-shadow: none; }
+      @media (max-width: 640px) {
+        .topbar { flex-wrap: wrap; height: auto; padding: 8px 10px; gap: 6px; }
+        .topbar .brand { flex: 1 0 100%; font-size: 14px; order: -1; }
+        .topbar .ibtn { height: 30px; padding: 0 10px; font-size: 12px; }
+        .wrap { padding: 10px 12px 70px; }
+        .card { padding: 12px 13px; margin-bottom: 12px; }
+        .qtext { font-size: 15px; line-height: 1.95; }
+        .opt { padding: 10px 12px; font-size: 14px; }
+        h1.pg { font-size: 16px; }
+      }
+    </style>
   </head>
   <body>
     <header class="topbar">
-      <button class="ibtn" id="menuBtn" title="القائمة">☰<span class="mlbl">القائمة</span></button>
-      <div class="brand">📊 بنك أسئلة مبادئ التحليل الإحصائي</div>
-      <a class="ibtn" id="srcBtn" href="review-sources.html" title="كل سؤال في مراجعة المحاضرة 11 وجنب كل سؤال رقم محاضرته" style="text-decoration:none;font-size:12.5px;white-space:nowrap;">🎯<span class="lbl"> مصادر المراجعة</span><span class="mlbl">المصادر</span></a>
-      <a class="ibtn" id="bankBtn" href="review-bank.html" title="بنك أسئلة المراجعة كامل بالإجابات والشرح" style="text-decoration:none;font-size:12.5px;white-space:nowrap;">📚<span class="lbl"> بنك المراجعة</span><span class="mlbl">البنك</span></a>
-      <button class="ibtn" id="themeBtn" title="الوضع الليلي">🌙<span class="mlbl">ليلي</span></button>
+      <button class="ibtn" id="menuBtn" title="قائمة المذاكرة">القائمة</button>
+      <div class="brand">بنك أسئلة مبادئ التحليل الإحصائي</div>
+      <a class="ibtn" id="srcBtn" href="review-sources.html" title="كل سؤال في مراجعة المحاضرة 11 وجنب كل سؤال رقم محاضرته" style="text-decoration:none;font-size:12.5px;white-space:nowrap;">مصادر المراجعة</a>
+      <a class="ibtn" id="bankBtn" href="review-bank.html" title="بنك أسئلة المراجعة كامل بالإجابات والشرح" style="text-decoration:none;font-size:12.5px;white-space:nowrap;">بنك المراجعة</a>
+      <button class="ibtn" id="themeBtn" title="الوضع الليلي">الوضع الليلي</button>
     </header>
     <div id="overlay"></div>
     <aside id="drawer">
@@ -4737,7 +4782,7 @@
       function setTheme(d) {
         document.documentElement.dataset.theme = d ? "dark" : "";
         lSet("statsTheme", d ? "dark" : "");
-        $("#themeBtn").textContent = d ? "☀️" : "🌙";
+        $("#themeBtn").textContent = d ? "الوضع النهاري" : "الوضع الليلي";
       }
       $("#themeBtn").onclick = () =>
         setTheme(document.documentElement.dataset.theme !== "dark");
@@ -4973,7 +5018,7 @@
             if (S.a[qid(l.id, type, i)] !== undefined) answered++;
           });
         const graded = isExamMode && S.a["G" + l.id + type] === 1;
-        let head = '<h1 class="pg">📘 ' + l.t + " — " + TABN[type] + "</h1>";
+        let head = '<h1 class="pg">' + l.t + " — " + TABN[type] + "</h1>";
         head +=
           '<div class="secbar">' +
           (isEssay
@@ -5047,7 +5092,7 @@
           }),
         );
         app.innerHTML =
-          '<h1 class="pg">📊 بنك أسئلة مبادئ التحليل الإحصائي</h1>' +
+          '<h1 class="pg">بنك أسئلة مبادئ التحليل الإحصائي</h1>' +
           '<div class="sub" style="margin-bottom:12px">امتحانك الأربعاء 30/12 الساعة 9:30 صباحًا — بنك مركّز على المحاضرات (1 - 11): اختياري وصح/خطأ ومقالي عملي، والحل تحت كل سؤال يشرح الفكرة في سطر. إجاباتك محفوظة خلال الجلسة.</div>' +
           '<div class="card"><b>تقدمك في الجلسة:</b> أجبت ' +
           ans +
@@ -5126,7 +5171,7 @@
       function renderExam() {
         if (!S.exam) {
           app.innerHTML =
-            '<h1 class="pg">🧪 اختبار شامل عشوائي</h1><div class="card"><div style="font-weight:800;margin-bottom:8px">اختار عدد الأسئلة:</div>' +
+            '<h1 class="pg">اختبار شامل عشوائي</h1><div class="card"><div style="font-weight:800;margin-bottom:8px">اختار عدد الأسئلة:</div>' +
             '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
             [10, 20, 30]
               .map(
@@ -5145,7 +5190,7 @@
         const items = S.exam.map(parsePid).filter(Boolean);
         const graded = S.a["Gexam"] === 1;
         let head =
-          '<h1 class="pg">🧪 الاختبار الشامل (' +
+          '<h1 class="pg">الاختبار الشامل (' +
           items.length +
           ' سؤال)</h1><div class="secbar"><span class="chip">جاوبت ' +
           items.filter((x) => S.a["x" + qid(x.lid, x.type, x.i)] !== undefined)
@@ -5230,7 +5275,7 @@
           }),
         );
         app.innerHTML =
-          '<h1 class="pg">📊 تقدمي في الجلسة</h1><div class="score">الإجمالي الموضوعي: ' +
+          '<h1 class="pg">تقدمي في الجلسة</h1><div class="score">الإجمالي الموضوعي: ' +
           C +
           " صحيح من " +
           A +
@@ -5294,7 +5339,7 @@
         "</div></div></section>";
       function renderLaws() {
         app.innerHTML =
-          '<h1 class="pg">📐 قوانين وإزاي تحل — مبادئ التحليل الإحصائي (المحاضرات 1 - 11)</h1>' +
+          '<h1 class="pg">قوانين وإزاي تحل — مبادئ التحليل الإحصائي (المحاضرات 1 - 11)</h1>' +
           '<div class="warn">اقرا القانون الأول، وبعدين شوف المثال المحلول تحته. كل بطاقة فيها «عرض الشرح» تفتح التفاصيل.</div>' +
           '<button class="tbtn blue" id="allLaws">📂 فتح / إغلاق الكل</button><br><br>' +
           LAWMETHOD +

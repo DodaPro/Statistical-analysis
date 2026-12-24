@@ -120,6 +120,13 @@
         align-items: center;
         justify-content: center;
       }
+      .mlbl { display: none; }
+      #srcBtn,
+      #bankBtn {
+        width: auto;
+        padding: 0 10px;
+        gap: 6px;
+      }
       #drawer {
         position: fixed;
         top: 0;
@@ -730,18 +737,36 @@
     </style>
   <style>
       @media (max-width: 640px) {
-        #srcBtn .lbl, #bankBtn .lbl { display: none; }
+        .topbar { height: auto; padding: 4px 8px; gap: 6px; }
+        .topbar .ibtn {
+          width: auto;
+          min-width: 42px;
+          height: auto;
+          padding: 4px 6px 3px;
+          flex-direction: column;
+          gap: 0;
+          font-size: 15px;
+          line-height: 1.15;
+        }
+        .topbar .ibtn .lbl { display: none; }
+        .topbar .ibtn .mlbl {
+          display: block;
+          font-size: 9.5px;
+          font-weight: 700;
+          margin-top: 1px;
+          white-space: nowrap;
+        }
         .topbar .brand { font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       }
     </style>
   </head>
   <body>
     <header class="topbar">
-      <button class="ibtn" id="menuBtn" title="القائمة">☰</button>
+      <button class="ibtn" id="menuBtn" title="القائمة">☰<span class="mlbl">القائمة</span></button>
       <div class="brand">📊 بنك أسئلة مبادئ التحليل الإحصائي</div>
-      <a class="ibtn" id="srcBtn" href="review-sources.html" title="كل سؤال في مراجعة المحاضرة 11 وجنب كل سؤال رقم محاضرته" style="text-decoration:none;font-size:12.5px;white-space:nowrap;">🎯<span class="lbl"> مصادر المراجعة</span></a>
-      <a class="ibtn" id="bankBtn" href="review-bank.html" title="بنك أسئلة المراجعة كامل بالإجابات والشرح" style="text-decoration:none;font-size:12.5px;white-space:nowrap;">📚<span class="lbl"> بنك المراجعة</span></a>
-      <button class="ibtn" id="themeBtn" title="الوضع الليلي">🌙</button>
+      <a class="ibtn" id="srcBtn" href="review-sources.html" title="كل سؤال في مراجعة المحاضرة 11 وجنب كل سؤال رقم محاضرته" style="text-decoration:none;font-size:12.5px;white-space:nowrap;">🎯<span class="lbl"> مصادر المراجعة</span><span class="mlbl">المصادر</span></a>
+      <a class="ibtn" id="bankBtn" href="review-bank.html" title="بنك أسئلة المراجعة كامل بالإجابات والشرح" style="text-decoration:none;font-size:12.5px;white-space:nowrap;">📚<span class="lbl"> بنك المراجعة</span><span class="mlbl">البنك</span></a>
+      <button class="ibtn" id="themeBtn" title="الوضع الليلي">🌙<span class="mlbl">ليلي</span></button>
     </header>
     <div id="overlay"></div>
     <aside id="drawer">

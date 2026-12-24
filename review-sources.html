@@ -1,0 +1,951 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🎯 مصادر أسئلة مراجعة المحاضرة 11 — تحليل إحصائي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--txt:#1e293b;--muted:#64748b;--pri:#2563eb;--prisoft:#dbeafe;--ok:#16a34a;--okbg:#dcfce7;--line:#e2e8f0;--head:#fff;--warn:#b45309;--warnbg:#fef3c7;}
+[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--txt:#e2e8f0;--muted:#94a3b8;--pri:#3b82f6;--prisoft:#1e3a8a;--ok:#22c55e;--okbg:#14532d;--line:#334155;--head:#1e293b;--warn:#fbbf24;--warnbg:#422006;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Cairo",Tahoma,sans-serif;line-height:1.9}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--head);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:15px;flex:1}
+.ibtn{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:10px;padding:7px 11px;cursor:pointer;font-family:inherit;font-size:14px;text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:20px;margin:14px 0 6px}
+.lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.tile b{display:block;font-size:22px}
+.tile span{font-size:12px;color:var(--muted)}
+.tile.ok b{color:var(--ok)} .tile.warn b{color:var(--warn)}
+.tile.wide{grid-column:1/-1}
+.minigrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}
+.mini{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:5px 4px;display:flex;flex-direction:column;align-items:center}
+.mini span{font-size:11px;color:var(--muted)}
+.mini b{font-size:15px;color:var(--pri)}
+.legend{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+.legend summary{cursor:pointer;font-weight:700}
+.legend ul{list-style:none;padding:0;margin:8px 0 0}
+.legend li{padding:4px 0;border-top:1px solid var(--line);display:flex;gap:8px}
+.legend li b{color:var(--pri);flex:0 0 34px}
+.legend li i{margin-inline-start:auto;color:var(--muted);font-style:normal;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px;position:sticky;top:56px;background:var(--bg);padding:6px 0;z-index:10}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:6px 12px;font-family:inherit;font-size:13px;cursor:pointer}
+.chip b{color:var(--muted);font-weight:700;margin-inline-start:4px}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.chip.on b{color:#e5edff}
+h2{font-size:17px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h2 small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.item{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.item.hide{display:none}
+.num{flex:0 0 30px;height:30px;border-radius:9px;background:var(--prisoft);color:var(--pri);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.body{flex:1;min-width:0}
+.q{margin:0;font-size:15px;font-weight:600}
+.opts{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.opts li{font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:5px 8px}
+.note{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.side{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.badge{background:var(--okbg);color:var(--ok);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge.unset{background:var(--warnbg);color:var(--warn)}
+.src{font-size:11px;color:var(--muted)}
+.foot{margin-top:26px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.foot a{color:var(--pri)}
+@media(max-width:560px){.opts{grid-template-columns:1fr}.tile b{font-size:19px}.brand{font-size:12.5px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="ibtn" href="index.html">↩ بنك الأسئلة</a>
+  <div class="brand">🎯 مصادر أسئلة مراجعة المحاضرة 11</div>
+  <button class="ibtn" id="themeBtn">🌙</button>
+</header>
+<div class="wrap">
+  <h1>كل سؤال في مراجعة المحاضرة 11 — وجنب كل سؤال رقم محاضرته</h1>
+  <p class="lead">الأسئلة كلها من ملف «مراجعة المحاضرة 11» (42 شريحة). رقم المحاضرة اللي جنب كل سؤال هو المحاضرة اللي فيها المحتوى ده في سلايدات المحاضرات من 1 لـ 10، واتحدد من نص السلايدات نفسها. البنود اللي مفيش لها مصدر واضح في السلايدات متعمول لها «غير محدد».</p>
+  <div class="tiles"><div class="tile"><b>95</b><span>إجمالي الأسئلة</span></div><div class="tile ok"><b>92</b><span>اتطابقت مع محاضرة</span></div><div class="tile warn"><b>3</b><span>غير محدد</span></div><div class="tile wide"><div class="minigrid"><div class="mini"><span>م1</span><b>10</b></div><div class="mini"><span>م2</span><b>11</b></div><div class="mini"><span>م3</span><b>8</b></div><div class="mini"><span>م4</span><b>2</b></div><div class="mini"><span>م5</span><b>2</b></div><div class="mini"><span>م6</span><b>0</b></div><div class="mini"><span>م7</span><b>15</b></div><div class="mini"><span>م8</span><b>10</b></div><div class="mini"><span>م9</span><b>19</b></div><div class="mini"><span>م10</span><b>15</b></div></div><span>توزيع الأسئلة على المحاضرات</span></div></div>
+  <details class="legend"><summary>أسماء المحاضرات من 1 لـ 10</summary><ul><li><b>م1</b> مبادئ التحليل الإحصائي والمقاييس الوصفية <i>10 سؤال</i></li><li><b>م2</b> التقدير الإحصائي وفترات الثقة وحجم العينة <i>11 سؤال</i></li><li><b>م3</b> اختبار الفروض واختبارات المعنوية (Z و T) <i>8 سؤال</i></li><li><b>م4</b> اختبارات T للعينات واختبار F للتجانس <i>2 سؤال</i></li><li><b>م5</b> الاختبارات اللامعلمية واختبار كاي تربيع <i>2 سؤال</i></li><li><b>م6</b> (متجمّع مع المحاضرة 5 في تاب واحد) <i>0 سؤال</i></li><li><b>م7</b> الأرقام القياسية والارتباط الخطي <i>15 سؤال</i></li><li><b>م8</b> الارتباط الجزئي والارتباط المتعدد <i>10 سؤال</i></li><li><b>م9</b> السلاسل الزمنية وتحليل الانحدار والمتغير العشوائي <i>19 سؤال</i></li><li><b>م10</b> الاحتمالات والتوزيعات الاحتمالية والتوزيع الطبيعي <i>15 سؤال</i></li></ul></details>
+  <div class="chips"><button class="chip on" data-f="all">كل الأسئلة <b>95</b></button><button class="chip" data-f="1">م1 <b>10</b></button><button class="chip" data-f="2">م2 <b>11</b></button><button class="chip" data-f="3">م3 <b>8</b></button><button class="chip" data-f="4">م4 <b>2</b></button><button class="chip" data-f="5">م5 <b>2</b></button><button class="chip" data-f="6">م6 <b>0</b></button><button class="chip" data-f="7">م7 <b>15</b></button><button class="chip" data-f="8">م8 <b>10</b></button><button class="chip" data-f="9">م9 <b>19</b></button><button class="chip" data-f="10">م10 <b>15</b></button><button class="chip" data-f="0">غير محدد <b>3</b></button></div>
+  <h2 id="tf">❌ صح وخطأ <small>البنود 1–47 من شرائح 6 و 7</small></h2>
+  <article class="item" data-lec="1">
+  <div class="num">1</div>
+  <div class="body">
+    <p class="q">المدى هو (أكبر قيمة – أصغر قيمة)</p>
+    
+    <p class="note">مقاييس التشتت — المحاضرة 1 (المدى/التباين/الانحراف المعياري)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 1</span></div>
+</article>
+  <article class="item" data-lec="1">
+  <div class="num">2</div>
+  <div class="body">
+    <p class="q">الوسط الحسابي هو مجموع البيانات</p>
+    
+    <p class="note">مقاييس النزعة المركزية — المحاضرة 1 (الوسط = مجموع القيم ÷ عددها)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 1</span></div>
+</article>
+  <article class="item" data-lec="1">
+  <div class="num">3</div>
+  <div class="body">
+    <p class="q">الوسيط للبيانات غير المبوبة لا يشترط الترتيب</p>
+    
+    <p class="note">المحاضرة 1: الوسيط يحتاج ترتيب البيانات أولاً</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 1</span></div>
+</article>
+  <article class="item" data-lec="1">
+  <div class="num">4</div>
+  <div class="body">
+    <p class="q">من مقاييس النزعة المركزية الانحراف المعياري</p>
+    
+    <p class="note">المحاضرة 1: الانحراف المعياري من مقاييس التشتت</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 1</span></div>
+</article>
+  <article class="item" data-lec="1">
+  <div class="num">5</div>
+  <div class="body">
+    <p class="q">من مقاييس التشتت الوسيط</p>
+    
+    <p class="note">المحاضرة 1: الوسيط من مقاييس النزعة المركزية</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 1</span></div>
+</article>
+  <article class="item" data-lec="1">
+  <div class="num">6</div>
+  <div class="body">
+    <p class="q">المنوال هو أكثر القيم تكرارًا</p>
+    
+    <p class="note">المحاضرة 1: تعريف المنوال</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 1</span></div>
+</article>
+  <article class="item" data-lec="0">
+  <div class="num">7</div>
+  <div class="body">
+    <p class="q">SPSS يُستخدم لحساب مقاييس النزعة المركزية</p>
+    
+    <p class="note">مفيش ذكر لـ SPSS في سلايدات المحاضرات 1–10؛ الفكرة نفسها (حساب المقاييس) في المحاضرة 1</p>
+  </div>
+  <div class="side"><span class="badge unset">غير محدد</span></div>
+</article>
+  <article class="item" data-lec="2">
+  <div class="num">8</div>
+  <div class="body">
+    <p class="q">الإحصاء تُستخدم لتحديد المعلمة</p>
+    
+    <p class="note">المحاضرة 2: المعلمة والمجتمع، والإحصاء يقدّر المعلمة</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 2</span></div>
+</article>
+  <article class="item" data-lec="2">
+  <div class="num">9</div>
+  <div class="body">
+    <p class="q">المعلمة تمثل الحقيقة الكاملة</p>
+    
+    <p class="note">المحاضرة 2: «المعلمة تمثل الحقيقة الكاملة» — نص السلايد</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 2</span></div>
+</article>
+  <article class="item" data-lec="2">
+  <div class="num">10</div>
+  <div class="body">
+    <p class="q">التقدير بنقطة أكثر دقة من التقدير بفترة</p>
+    
+    <p class="note">المحاضرة 2: التقدير بنقطة أقل دقة (قيمة واحدة)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 2</span></div>
+</article>
+  <article class="item" data-lec="2">
+  <div class="num">11</div>
+  <div class="body">
+    <p class="q">حجم العينة يقل بزيادة التباين</p>
+    
+    <p class="note">المحاضرة 2: محددات حجم العينة (التباين/الخطأ/الثقة)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 2</span></div>
+</article>
+  <article class="item" data-lec="2">
+  <div class="num">12</div>
+  <div class="body">
+    <p class="q">درجة الثقة تزيد من حجم العينة</p>
+    
+    <p class="note">المحاضرة 2: نفس سلايد محددات حجم العينة</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 2</span></div>
+</article>
+  <article class="item" data-lec="2">
+  <div class="num">13</div>
+  <div class="body">
+    <p class="q">كلما قل هامش خطأ المعاينة يقل حجم العينة</p>
+    
+    <p class="note">المحاضرة 2: العلاقة بين هامش الخطأ وحجم العينة</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 2</span></div>
+</article>
+  <article class="item" data-lec="3">
+  <div class="num">14</div>
+  <div class="body">
+    <p class="q">الاختبارات المعلمية تتبع توزيع عشوائي</p>
+    
+    <p class="note">المحاضرة 3: تصنيف الاختبارات المعلمية/غير المعلمية — نص السلايد</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 3</span></div>
+</article>
+  <article class="item" data-lec="3">
+  <div class="num">15</div>
+  <div class="body">
+    <p class="q">الاختبارات اللامعلمية تتبع التوزيع الطبيعي</p>
+    
+    <p class="note">المحاضرة 3: نفس سلايد التصنيف (اللامعلمية لا تشترط التوزيع الطبيعي)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 3</span></div>
+</article>
+  <article class="item" data-lec="3">
+  <div class="num">16</div>
+  <div class="body">
+    <p class="q">توزيع Z يُستخدم بمعلومية بيانات المجتمع</p>
+    
+    <p class="note">المحاضرة 3: اختيار Z أو T حسب معلومية تباين المجتمع</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 3</span></div>
+</article>
+  <article class="item" data-lec="3">
+  <div class="num">17</div>
+  <div class="body">
+    <p class="q">توزيع T يُستخدم بمعلومية بيانات العينة</p>
+    
+    <p class="note">المحاضرة 3: نفس سلايد اختيار الاختبار</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 3</span></div>
+</article>
+  <article class="item" data-lec="3">
+  <div class="num">18</div>
+  <div class="body">
+    <p class="q">يتم رفض الفرض العدم إذا كانت T الجدولية أكبر من المحسوبة</p>
+    
+    <p class="note">المحاضرة 3: قاعدة القرار «الجدولية &gt; المحسوبة → نرفض العدم»</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 3</span></div>
+</article>
+  <article class="item" data-lec="3">
+  <div class="num">19</div>
+  <div class="body">
+    <p class="q">يتم رفض الفرض العدم إذا كانت Z الجدولية أكبر من المحسوبة</p>
+    
+    <p class="note">المحاضرة 3: نفس قاعدة القرار على Z</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 3</span></div>
+</article>
+  <article class="item" data-lec="5">
+  <div class="num">20</div>
+  <div class="body">
+    <p class="q">اختبار كاي يتبع الاختبارات المعلمية</p>
+    
+    <p class="note">المحاضرة 5: كاي تربيع من الاختبارات اللامعلمية</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 5</span></div>
+</article>
+  <article class="item" data-lec="5">
+  <div class="num">21</div>
+  <div class="body">
+    <p class="q">اختبار كاي يستنتج وجود فروق جوهرية من عدمه</p>
+    
+    <p class="note">المحاضرة 5: أنواع اختبار كاي ودلالته</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 5</span></div>
+</article>
+  <article class="item" data-lec="3">
+  <div class="num">22</div>
+  <div class="body">
+    <p class="q">يتم دراسة الفرض البديل في الاختبار</p>
+    
+    <p class="note">المحاضرة 3: الفرض العدم/البديل وخطوات الاختبار</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 3</span></div>
+</article>
+  <article class="item" data-lec="1">
+  <div class="num">23</div>
+  <div class="body">
+    <p class="q">الانحراف المعياري يكافئ التباين</p>
+    
+    <p class="note">المحاضرة 1: الانحراف المعياري = جذر التباين</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 1</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">24</div>
+  <div class="body">
+    <p class="q">الرقم القياسي باستخدام سنة الأساس هو لاسبير</p>
+    
+    <p class="note">المحاضرة 7: أرقام قياسية — لاسبير/باش/فيشر</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">25</div>
+  <div class="body">
+    <p class="q">الرقم القياسي باستخدام سنة المقارنة هو باش</p>
+    
+    <p class="note">المحاضرة 7: نفس سلايد الأرقام القياسية</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">26</div>
+  <div class="body">
+    <p class="q">الرقم القياسي الأمثل هو فيشر</p>
+    
+    <p class="note">المحاضرة 7: الرقم القياسي الأمثل (فيشر)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">27</div>
+  <div class="body">
+    <p class="q">تتراوح قيمة معامل الارتباط بين 0 و +1</p>
+    
+    <p class="note">المحاضرة 7: خصائص معامل الارتباط (من -1 إلى +1)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">28</div>
+  <div class="body">
+    <p class="q">تتراوح قيمة معامل الارتباط بين +1 و -1</p>
+    
+    <p class="note">المحاضرة 7: نفس سلايد الخصائص</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">29</div>
+  <div class="body">
+    <p class="q">تعتبر دراسة الانحدار تطبيق مباشر على مقاييس النزعة المركزية</p>
+    
+    <p class="note">المحاضرة 9: تحليل الانحدار (أسلوب تنبؤ وليس مقاييس نزعة مركزية)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">30</div>
+  <div class="body">
+    <p class="q">دراسة السلاسل الزمنية تطبيق مباشر على الانحدار</p>
+    
+    <p class="note">المحاضرة 9: السلاسل الزمنية والانحدار</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">31</div>
+  <div class="body">
+    <p class="q">عدد فضاء العينة عند رمي حجر نرد مرة واحدة = 12</p>
+    
+    <p class="note">المحاضرة 9: فضاء العينة (حجر النرد/القطعة المعدنية)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">32</div>
+  <div class="body">
+    <p class="q">عدد فضاء العينة عند رمي حجر نرد مرة واحدة = 6</p>
+    
+    <p class="note">المحاضرة 9: نفس سلايد فضاء العينة</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">33</div>
+  <div class="body">
+    <p class="q">عند إلقاء قطعة معدنية مرتين يكون فضاء العينة = 4</p>
+    
+    <p class="note">المحاضرة 9: فضاء العينة — القطعة المعدنية مرتين</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">34</div>
+  <div class="body">
+    <p class="q">عند إلقاء قطعة معدنية ثلاث مرات يكون فضاء العينة = 8</p>
+    
+    <p class="note">المحاضرة 9: فضاء العينة — القطعة المعدنية ثلاث مرات</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">35</div>
+  <div class="body">
+    <p class="q">إذا كانت R=0 يكون الارتباط طردي</p>
+    
+    <p class="note">المحاضرة 7: دلالة قيم معامل الارتباط</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">36</div>
+  <div class="body">
+    <p class="q">إذا كانت R=1 يكون الارتباط عكسي</p>
+    
+    <p class="note">المحاضرة 7: نفس سلايد الدلالة</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">37</div>
+  <div class="body">
+    <p class="q">إذا كانت R=0.8 يكون الارتباط قوي</p>
+    
+    <p class="note">المحاضرة 7: قوة الارتباط (طردي قوي)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span></div>
+</article>
+  <article class="item" data-lec="8">
+  <div class="num">38</div>
+  <div class="body">
+    <p class="q">معامل الارتباط الكلي يشترط أن يكون قيمة موجبة</p>
+    
+    <p class="note">المحاضرة 8: الارتباط المتعدد/الكلي</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 8</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">39</div>
+  <div class="body">
+    <p class="q">الانحدار المتعدد يشترط أكثر من متغير مستقل</p>
+    
+    <p class="note">المحاضرة 9: الانحدار البسيط والمتعدد</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">40</div>
+  <div class="body">
+    <p class="q">الانحدار الخطي يشترط متغير واحد مستقل</p>
+    
+    <p class="note">المحاضرة 9: نفس سلايد أنواع الانحدار</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">41</div>
+  <div class="body">
+    <p class="q">إذا كان الوسط = الوسيط = المنوال يكون التوزيع طبيعي</p>
+    
+    <p class="note">المحاضرة 10: خصائص التوزيع الطبيعي (الوسط=الوسيط=المنوال)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">42</div>
+  <div class="body">
+    <p class="q">في توزيع برنولي إذا كانت P=0.5 فإن Q=1.5</p>
+    
+    <p class="note">المحاضرة 10: توزيع برنولي (Q = 1 - P)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">43</div>
+  <div class="body">
+    <p class="q">في توزيع برنولي إذا كانت P=0.3 فإن Q=0.7</p>
+    
+    <p class="note">المحاضرة 10: نفس قانون برنولي</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">44</div>
+  <div class="body">
+    <p class="q">في توزيع برنولي التباين = الوسط الحسابي</p>
+    
+    <p class="note">المحاضرة 10: تباين برنولي = pq</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">45</div>
+  <div class="body">
+    <p class="q">يمكن أن يتواجد الارتباط التام بشكل سهل في الواقع</p>
+    
+    <p class="note">المحاضرة 7: الارتباط التام نادر/غير واقعي</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span></div>
+</article>
+  <article class="item" data-lec="0">
+  <div class="num">46</div>
+  <div class="body">
+    <p class="q">SPSS يُستخدم لحساب مقاييس التشتت</p>
+    
+    <p class="note">مفيش ذكر لـ SPSS في سلايدات المحاضرات 1–10؛ الفكرة في المحاضرة 1 (مقاييس التشتت)</p>
+  </div>
+  <div class="side"><span class="badge unset">غير محدد</span></div>
+</article>
+  <article class="item" data-lec="0">
+  <div class="num">47</div>
+  <div class="body">
+    <p class="q">SPSS يُستخدم لحساب مقاييس النزعة المركزية (مكرر في المراجعة)</p>
+    
+    <p class="note">نفس البند 7 — مفيش ذكر لـ SPSS في السلايدات</p>
+  </div>
+  <div class="side"><span class="badge unset">غير محدد</span></div>
+</article>
+  <h2 id="mcq">✅ اختياري <small>الأسئلة من الشرائح 9–17</small></h2>
+  <article class="item" data-lec="1">
+  <div class="num">48</div>
+  <div class="body">
+    <p class="q">إذا كانت البيانات: 14، 20، 12، 15، 27، 14، 23 — الوسط الحسابي هو</p>
+    <ul class="opts"><li><b>أ.</b> 12</li><li><b>ب.</b> 17.86</li><li><b>ج.</b> 20</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 1: نفس المثال محلول في سلايدات المحاضرة (الوسط = 125/7)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 1</span></div>
+</article>
+  <article class="item" data-lec="1">
+  <div class="num">49</div>
+  <div class="body">
+    <p class="q">نفس البيانات — الوسيط هو</p>
+    <ul class="opts"><li><b>أ.</b> 12</li><li><b>ب.</b> 15</li><li><b>ج.</b> 20</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 1: ترتيب البيانات ثم الوسيط</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 1</span></div>
+</article>
+  <article class="item" data-lec="1">
+  <div class="num">50</div>
+  <div class="body">
+    <p class="q">نفس البيانات — المنوال هو</p>
+    <ul class="opts"><li><b>أ.</b> 12</li><li><b>ب.</b> 14</li><li><b>ج.</b> 20</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 1: المنوال = القيمة الأكثر تكرارًا</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 1</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">51</div>
+  <div class="body">
+    <p class="q">إذا كانت: ΣP₁Q₀=170، ΣP₁Q₁=270، ΣP₀Q₀=150، ΣP₀Q₁=220 — الرقم القياسي باستخدام سنة الأساس</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> 113.33</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 7: قانون لاسبير (سنة الأساس). خيارات A و C فاضية في السلايد</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">52</div>
+  <div class="body">
+    <p class="q">نفس البيانات — الرقم القياس الأمثل للأسعار</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> 117.93</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 7: قانون فيشر. خيارات A و B فاضية في السلايد</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">53</div>
+  <div class="body">
+    <p class="q">نفس البيانات — دلالة الرقم القياسي الأمثل للأسعار</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> زيادة في الأسعار</li><li><b>ج.</b> —</li><li><b>د.</b> —</li></ul>
+    <p class="note">المحاضرة 7: دلالة الرقم القياسي (117.93 &gt; 100 = زيادة)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">54</div>
+  <div class="body">
+    <p class="q">Σx=16، Σy=280، n=4، Σxy=1220، Σx²=74، Σy²=18000 — معامل انحدار Y على X</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 9: قانون معامل الانحدار b. الخيارات فاضية في السلايد</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">55</div>
+  <div class="body">
+    <p class="q">نفس البيانات — الجزء المقطوع من Y</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 9: a = ȳ - b x̄. الخيارات فاضية</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">56</div>
+  <div class="body">
+    <p class="q">Σx=20، Σy=300، n=5، Σxy=1200، Σx²=60، Σy²=12000 — معامل انحدار Y على X</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 9: نفس القانون ببيانات تانية</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">57</div>
+  <div class="body">
+    <p class="q">نفس البيانات — الجزء المقطوع من Y</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 9: الجزء المقطوع</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">58</div>
+  <div class="body">
+    <p class="q">جدول: السنوات 2015، 2018، 2021، 2024 — الأرباح 5، 7، 12، 15 (بالمليون جنيه) — معامل انحدار Y على X</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 9: الانحدار على بيانات زمنية</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">59</div>
+  <div class="body">
+    <p class="q">نفس الجدول — خط انحدار Y على X</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 9: معادلة خط الانحدار</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">60</div>
+  <div class="body">
+    <p class="q">نفس الجدول — التنبؤ بالأرباح المتوقعة سنة 2027</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 9: التنبؤ من خط الانحدار</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">61</div>
+  <div class="body">
+    <p class="q">N=6، Σxy=19، Σx=10، Σy=9، Σx²=20، Σy²=21 — معامل ارتباط بيرسون يساوي</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 7: قانون بيرسون (نفس البيانات محلولة كمان في كويز المحاضرة 8)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">62</div>
+  <div class="body">
+    <p class="q">نفس البيانات — دلالة معامل ارتباط بيرسون</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 7: دلالة الارتباط (طردي قوي/ضعيف)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span></div>
+</article>
+  <article class="item" data-lec="8">
+  <div class="num">63</div>
+  <div class="body">
+    <p class="q">إذا كان r₁₂=0.8، r₁₃=0.5، r₂₃=0.3 — الارتباط بين المتغير الأول والثاني باستبعاد الثالث</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 8: الارتباط الجزئي r₁₂.₃</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 8</span></div>
+</article>
+  <article class="item" data-lec="8">
+  <div class="num">64</div>
+  <div class="body">
+    <p class="q">نفس المعطيات — الارتباط بين الأول والثالث باستبعاد الثاني</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 8: الارتباط الجزئي r₁₃.₂</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 8</span></div>
+</article>
+  <article class="item" data-lec="8">
+  <div class="num">65</div>
+  <div class="body">
+    <p class="q">نفس المعطيات — الارتباط بين الثالث والثاني باستبعاد الأول</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 8: الارتباط الجزئي r₂₃.₁</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 8</span></div>
+</article>
+  <article class="item" data-lec="8">
+  <div class="num">66</div>
+  <div class="body">
+    <p class="q">نفس المعطيات — الارتباط بين الأول مع الثاني والثالث</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 8: الارتباط المتعدد</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 8</span></div>
+</article>
+  <article class="item" data-lec="8">
+  <div class="num">67</div>
+  <div class="body">
+    <p class="q">نفس المعطيات — الارتباط بين الأول مع الثالث والثاني</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 8: الارتباط المتعدد</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 8</span></div>
+</article>
+  <article class="item" data-lec="8">
+  <div class="num">68</div>
+  <div class="body">
+    <p class="q">نفس المعطيات — الارتباط بين الثالث مع الثاني والأول</p>
+    <ul class="opts"><li><b>أ.</b> —</li><li><b>ب.</b> —</li><li><b>ج.</b> —</li><li><b>د.</b> غير ذلك</li></ul>
+    <p class="note">المحاضرة 8: الارتباط المتعدد</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 8</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">69</div>
+  <div class="body">
+    <p class="q">أوجد قيمة k في التوزيع الاحتمالي: X = 0، 1، 2، 3 و P(X) = 1/8، k، 3/8، 1/8</p>
+    
+    <p class="note">المحاضرة 10: مجموع الاحتمالات = 1</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">70</div>
+  <div class="body">
+    <p class="q">أوجد قيمة k: P(X) = 2/11، 3/11، k، 3/11</p>
+    
+    <p class="note">المحاضرة 10: مجموع الاحتمالات = 1</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">71</div>
+  <div class="body">
+    <p class="q">أوجد قيمة k: P(X) = 0.16، 0.4، k، 0.3</p>
+    
+    <p class="note">المحاضرة 10: مجموع الاحتمالات = 1</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">72</div>
+  <div class="body">
+    <p class="q">أوجد قيمة k: P(X) = 0.25، 0.21، 0.43، k</p>
+    
+    <p class="note">المحاضرة 10: مجموع الاحتمالات = 1</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span></div>
+</article>
+  <h2 id="ex">🧮 أمثلة محلولة <small>الشرائح 18–42</small></h2>
+  <article class="item" data-lec="2">
+  <div class="num">73</div>
+  <div class="body">
+    <p class="q">دراسة تأثير الفيتامينات في الجسم لدى عينة من الأشخاص الرياضيين، والانحراف المعياري لنسبة الفيتامين المتناول (من دراسات سابقة) = 10%، ومقدار الخطأ الذي نقبل به 5%. ما الحد الأدنى لحجم العينة؟</p>
+    
+    <p class="note">المحاضرة 2: قانون حجم العينة n = (1.96)²σ²/E²</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 2</span><span class="src">شريحة 18</span></div>
+</article>
+  <article class="item" data-lec="2">
+  <div class="num">74</div>
+  <div class="body">
+    <p class="q">في دراسة عشوائية شملت 3500 شخصًا أفاد 60% منهم أن لعبتهم المفضلة هي كرة القدم: (أ) ما هامش خطأ المعاينة؟ (ب) ما الفترة الممكنة التي تتضمن نسبة المجتمع؟</p>
+    
+    <p class="note">المحاضرة 2: هامش خطأ المعاينة وفترة الثقة للنسبة</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 2</span><span class="src">شريحة 19</span></div>
+</article>
+  <article class="item" data-lec="2">
+  <div class="num">75</div>
+  <div class="body">
+    <p class="q">أُخذت عينة حجمها 5000 وحدة، وُجد متوسط 6.4 والانحراف المعياري لبيانات العينة S=2.121. احسب مقدار الخطأ في المعاينة.</p>
+    
+    <p class="note">المحاضرة 2: خطأ المعاينة = S ÷ √n</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 2</span><span class="src">شريحة 20</span></div>
+</article>
+  <article class="item" data-lec="2">
+  <div class="num">76</div>
+  <div class="body">
+    <p class="q">في دراسة مسحية عشوائية شملت 3400 شخصًا أفاد 30% منهم أنهم يفضلون مشاهدة مباريات كرة القدم: (أ) هامش خطأ المعاينة (ب) الفترة الممكنة لنسبة المجتمع.</p>
+    
+    <p class="note">المحاضرة 2: نفس قانون هامش الخطأ (المثال محلول كمان في سلايدات المحاضرة 3)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 2</span><span class="src">شريحة 21</span></div>
+</article>
+  <article class="item" data-lec="2">
+  <div class="num">77</div>
+  <div class="body">
+    <p class="q">شركة غذائية: عينة عشوائية حجمها 40، المتوسط 13 جم، الانحراف المعياري 2.4 جم، والتوزيع طبيعي. احسب (أ) حد الخطأ (ب) فترة ثقة 95% لمتوسط كمية الكربوهيدرات.</p>
+    
+    <p class="note">المحاضرة 2: فترة الثقة لمتوسط المجتمع (Z=1.96)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 2</span><span class="src">شريحة 22</span></div>
+</article>
+  <article class="item" data-lec="3">
+  <div class="num">78</div>
+  <div class="body">
+    <p class="q">اتفق مصدر بيض مع تاجر على توريد بيض كبير الحجم: عينة عشوائية من 100 بيضة، متوسط وزن البيضة 67 جم بانحراف معياري للمجتمع 1.6. اختبر فرض العدم بأن متوسط الوزن ≤ 65 جم عند α=0.05 و Z الجدولية = 1.645.</p>
+    
+    <p class="note">المحاضرة 3: اختبار Z لعينة واحدة (نفس المثال في سلايدات المحاضرة)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 3</span><span class="src">شريحة 23</span></div>
+</article>
+  <article class="item" data-lec="4">
+  <div class="num">79</div>
+  <div class="body">
+    <p class="q">دراسات أفادت بأن متوسط طول القامة في المجتمع 170.45 سم. سُحبت عينة 20 فردًا بمتوسط 172.63 سم وانحراف معياري 4.68 سم. تحقق من الفرض الصفري بأن متوسط الطول لا يختلف عند α=0.05 و t الجدولية = 2.093.</p>
+    
+    <p class="note">المحاضرة 4: اختبار t (تباين المجتمع غير معلوم) — نفس المثال في سلايدات المحاضرة 4</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 4</span><span class="src">شريحة 24</span></div>
+</article>
+  <article class="item" data-lec="4">
+  <div class="num">80</div>
+  <div class="body">
+    <p class="q">باحثة تقارن بين الذكور والإناث في السباحة: مجموعتان 15 لكل منهما، متوسط الذكور 21 والإناث 18، تباين الذكور 2.5 والإناث 2.4. ضع الفرض البديل وتحقق عند 0.05 (F الجدولية 2.35، t الجدولية 2.042).</p>
+    
+    <p class="note">المحاضرة 4: اختبار F للتجانس ثم t لعينتين مستقلتين</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 4</span><span class="src">شرائح 25–27</span></div>
+</article>
+  <article class="item" data-lec="7">
+  <div class="num">81</div>
+  <div class="body">
+    <p class="q">N=6، Σxy=19، Σx=10، Σy=9، Σx²=20، Σy²=21 — أوجد معامل ارتباط بيرسون ودلالته.</p>
+    
+    <p class="note">المحاضرة 7: قانون بيرسون (البيانات نفسها في كويز المحاضرة 8)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 7</span><span class="src">شرائح 27–28</span></div>
+</article>
+  <article class="item" data-lec="8">
+  <div class="num">82</div>
+  <div class="body">
+    <p class="q">إذا كان r₁₂=0.78، r₁₃=0.52، r₂₃=0.31 — أوجد الارتباط بين المتغير الأول والثاني باستبعاد الثالث.</p>
+    
+    <p class="note">المحاضرة 8: الارتباط الجزئي r₁₂.₃</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 8</span><span class="src">شريحة 28</span></div>
+</article>
+  <article class="item" data-lec="8">
+  <div class="num">83</div>
+  <div class="body">
+    <p class="q">إذا كان r₁₂=0.85، r₁₃=0.42، r₂₃=0.35 — أوجد الارتباط بين الأول والثالث باستبعاد الثاني.</p>
+    
+    <p class="note">المحاضرة 8: الارتباط الجزئي r₁₃.₂</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 8</span><span class="src">شريحة 29</span></div>
+</article>
+  <article class="item" data-lec="8">
+  <div class="num">84</div>
+  <div class="body">
+    <p class="q">x₁ الانفاق الشهري، x₂ دخل الأسرة، x₃ عدد أفراد الأسرة، وعينة 20 أسرة: r₁₂=0.85، r₁₃=0.35، r₂₃=0.21 — أوجد معامل الارتباط المتعدد.</p>
+    
+    <p class="note">المحاضرة 8: الارتباط المتعدد</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 8</span><span class="src">شريحة 30</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">85</div>
+  <div class="body">
+    <p class="q">أوجد معادلة انحدار Y على X وتنبأ بقيمة Y عندما X=10.</p>
+    
+    <p class="note">المحاضرة 9: معادلة الانحدار والتنبؤ</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span><span class="src">شرائح 31–32</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">86</div>
+  <div class="body">
+    <p class="q">Σx=16، Σy=280، n=4، Σxy=1220، Σx²=74 — أوجد معامل الانحدار والجزء المقطوع ومعادلة خط الانحدار.</p>
+    
+    <p class="note">المحاضرة 9: نفس بيانات سؤال الاختياري في المراجعة</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span><span class="src">شريحة 33</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">87</div>
+  <div class="body">
+    <p class="q">قدّر إنتاج السعودية من البترول عام 1420 إذا كان الإنتاج بالمليون برميل في السنوات السابقة معروفًا.</p>
+    
+    <p class="note">المحاضرة 9: التنبؤ بالانحدار على سلسلة زمنية</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span><span class="src">شريحة 34</span></div>
+</article>
+  <article class="item" data-lec="9">
+  <div class="num">88</div>
+  <div class="body">
+    <p class="q">السنوات 2000، 2002، 2004، 2006، 2008 والأرباح 10، 15، 20، 25، 30 — أوجد معادلة الانحدار وتنبأ بالربح سنة 2014.</p>
+    
+    <p class="note">المحاضرة 9: انحدار على سلسلة زمنية (ترميز السنوات)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 9</span><span class="src">شريحة 35</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">89</div>
+  <div class="body">
+    <p class="q">رُمي حجر نرد منتظم مرتين، X متغير عشوائي يعبر عن مجموع الرقمين الظاهرين. أوجد التوزيع الاحتمالي للتجربة.</p>
+    
+    <p class="note">المحاضرة 10: التوزيع الاحتمالي لمتغير عشوائي متقطع (فضاء العينة في المحاضرة 9)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span><span class="src">شريحة 36</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">90</div>
+  <div class="body">
+    <p class="q">صندوق يحتوي 10 كرات حمراء و3 سوداء و5 خضراء. سُحبت كرة عشوائيًا — احسب احتمال أن تكون حمراء / سوداء / خضراء.</p>
+    
+    <p class="note">المحاضرة 10: الاحتمال البسيط</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span><span class="src">شريحة 37</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">91</div>
+  <div class="body">
+    <p class="q">صندوق فيه ثلاث بطاقات مرقمة 2، 4، 6. سُحبت بطاقتان مع الإرجاع، وX يعبر عن أكبر الرقمين. أوجد التوزيع الاحتمالي للتجربة.</p>
+    
+    <p class="note">المحاضرة 10: التوزيع الاحتمالي</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span><span class="src">شريحة 38</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">92</div>
+  <div class="body">
+    <p class="q">صندوق فيه ثلاث بطاقات 4، 5، 6. سُحبت بطاقتان مع الإرجاع. أوجد احتمال: (أ) القيمة المطلقة للفرق بين العددين = 1 (ب) أن يكون أكبر الرقمين هو 5، ثم احتمال A أو B.</p>
+    
+    <p class="note">المحاضرة 10: قوانين الاحتمال (الاتحاد)</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span><span class="src">شريحة 39</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">93</div>
+  <div class="body">
+    <p class="q">إذا ألقيت زهرتي نرد مرة واحدة، فما احتمال ظهور العدد 4 على أحد الوجهين بشرط أن يكون مجموع العددين يساوي 9؟</p>
+    
+    <p class="note">المحاضرة 10: الاحتمال الشرطي</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span><span class="src">شريحة 40</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">94</div>
+  <div class="body">
+    <p class="q">X = 10، 15، 20، 25 و P(X) = 0.2، 0.4، 0.1، 0.3 — احسب التوقع والانحراف المعياري.</p>
+    
+    <p class="note">المحاضرة 10: التوقع والتباين لمتغير عشوائي</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span><span class="src">شريحة 41</span></div>
+</article>
+  <article class="item" data-lec="10">
+  <div class="num">95</div>
+  <div class="body">
+    <p class="q">إذا كان X متغيرًا عشوائيًا متقطعًا يتبع توزيع برنولي وكان p=0.6 — أوجد دالة الكتلة الاحتمالية ثم احسب التوقع والتباين.</p>
+    
+    <p class="note">المحاضرة 10: توزيع برنولي</p>
+  </div>
+  <div class="side"><span class="badge">المحاضرة 10</span><span class="src">شريحة 42</span></div>
+</article>
+  <div class="foot">
+    <p>المحاضرتان 5 و 6 متجمّعين في تاب واحد في بنك الأسئلة، فأسئلة كاي تربيع بتتذاكر من التاب المشترك.</p>
+    <p><a href="index.html">↩ رجوع لبنك الأسئلة</a></p>
+  </div>
+</div>
+<script>
+const btn=document.getElementById('themeBtn');
+const set=t=>{document.documentElement.dataset.theme=t;btn.textContent=t==='dark'?'☀️':'🌙';localStorage.setItem('revTheme',t)};
+set(localStorage.getItem('revTheme')||'light');
+btn.onclick=()=>set(document.documentElement.dataset.theme==='dark'?'light':'dark');
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on');
+  const f=c.dataset.f;
+  document.querySelectorAll('.item').forEach(it=>{
+    it.classList.toggle('hide', f!=='all' && it.dataset.lec!==f);
+  });
+  document.querySelectorAll('h2').forEach(h=>h.style.display = f==='all' ? '' : 'none');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,718 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>مراجعة الدكتورة — القوانين والمسائل | تحليل إحصائي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--txt:#1e293b;--muted:#64748b;--pri:#2563eb;--prisoft:#dbeafe;--ok:#16a34a;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--line:#e2e8f0;--head:#fff;--warn:#b45309;--warnbg:#fef3c7;}
+[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--txt:#e2e8f0;--muted:#94a3b8;--pri:#3b82f6;--prisoft:#1e3a8a;--ok:#22c55e;--okbg:#14532d;--bad:#f87171;--badbg:#450a0a;--line:#334155;--head:#1e293b;--warn:#fbbf24;--warnbg:#422006;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Cairo",Tahoma,sans-serif;line-height:1.9}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--head);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:15px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ibtn{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:10px;padding:7px 11px;cursor:pointer;font-family:inherit;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.wrap{max-width:920px;margin:0 auto;padding:14px 14px 80px}
+h1{font-size:20px;margin:14px 0 6px}
+.lead{color:var(--muted);font-size:14px;margin:0 0 12px}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.mitem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 10px;font-size:12.5px;color:var(--muted)}
+.mitem b{display:block;font-size:16px;color:var(--pri);margin-bottom:2px}
+.mitem.warn b{color:var(--warn)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px;position:sticky;top:57px;background:var(--bg);padding:8px 0;z-index:20}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:12px;padding:7px 12px;font-family:inherit;font-size:13.5px;cursor:pointer;font-weight:700}
+.seg button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.pane{display:none}
+.pane.on{display:block}
+h2{font-size:17px;margin:8px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h2 small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.lhead{font-weight:800;color:var(--pri);font-size:14px;margin-bottom:6px}
+.fx{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 12px;margin:6px 0;white-space:normal;overflow-wrap:anywhere}
+.fxr{direction:rtl;text-align:right;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 12px;margin:6px 0;font-size:15px}
+.fxnote{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.chead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.qno{background:var(--prisoft);color:var(--pri);font-weight:800;border-radius:8px;padding:1px 9px;font-size:12.5px}
+.qtext{font-weight:700;font-size:15px;margin:2px 0 8px}
+.steps{list-style:none;margin:6px 0;padding:0;font-size:14px;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding-inline-start:26px;margin:5px 0}
+.steps li::before{content:counter(st) ".";position:absolute;inset-inline-start:0;top:0;color:var(--pri);font-weight:800}
+.steps li b{color:var(--pri)}
+.ans-line{font-weight:800;margin:0 0 6px}
+.explain-link{border:1px solid var(--line);background:var(--card);color:var(--pri);border-radius:10px;padding:6px 14px;font-family:inherit;font-size:13.5px;cursor:pointer;font-weight:700}
+.explain-body{margin-top:8px;font-size:13.5px;border-top:1px solid var(--line);padding-top:8px;display:none}
+.explain-body.on{display:block}
+.tip{background:var(--warnbg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--warn);margin:6px 0 10px}
+.note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.foot{margin-top:26px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.foot a{color:var(--pri)}
+@media(max-width:640px){.map{grid-template-columns:repeat(2,1fr)}.brand{font-size:12.5px}.seg{top:54px}.fx{font-size:15px}.wrap{padding:12px 10px 70px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="ibtn" href="index.html">↩ بنك الأسئلة</a>
+  <div class="brand">🎯 مراجعة الدكتورة — القوانين والمسائل</div>
+  <button class="ibtn" id="themeBtn" aria-label="الوضع الليلي">🌙</button>
+</header>
+<div class="wrap">
+  <h1>اللي الدكتورة شدّدت عليه في مراجعة الإحصاء</h1>
+  <p class="lead">كل حاجة هنا من تسجيل محاضرة المراجعة (71 دقيقة): القوانين بصيغة الدكتورة، ومثال محلول من البورد، ومسائل تدريب بحلها المخفي. مفيش قانون ولا مثال من بره المادة.</p>
+
+  <div class="map">
+    <div class="mitem"><b>25 + 25</b>مقالي + بابل شيت = 50 درجة</div>
+    <div class="mitem"><b>5 مسائل</b>المقالي كله مسائل («أنا ما بجيبش نظري»)</div>
+    <div class="mitem"><b>80%</b>من الامتحان محتاج ورقة القوانين</div>
+    <div class="mitem warn"><b>مسألة أو اتنين</b>ورقة القوانين هتنزل ناقصة</div>
+    <div class="mitem"><b>مفيش محاضرة</b>مش داخلة في الامتحان</div>
+    <div class="mitem warn"><b>ملغي</b>بواسون وذات الحدين + سلايد 24 (الرسمة الملونة)</div>
+  </div>
+
+  <div class="seg" id="seg">
+    <button class="on" data-t="p1">1) برنولي</button>
+    <button data-t="p2">2) التوزيع الطبيعي</button>
+    <button data-t="p3">3) التوقع والتباين بالاحتمالات</button>
+    <button data-t="p4">4) Y = a − bX</button>
+    <button data-t="p5">5) مجموع الاحتمالات = 1</button>
+    <button data-t="p6">6) الاحتمالات الأساسية</button>
+    <button data-t="p7">7) الارتباط المتعدد</button>
+  </div>
+
+<section class="pane on" id="p1">
+  <h2>1) توزيع برنولي <small>«التوزيع الوحيد اللي معانا فياريت نذاكره كويس» — قالتها 3 مرات</small></h2>
+
+  <div class="card">
+    <div class="lhead">القانون</div>
+    <div class="fx">p + q = 1</div>
+    <p class="fxnote">p = احتمال النجاح، q = احتمال الفشل. مجموعهم لازم يساوي 1، فلو عرفت واحد تعرف التاني.</p>
+    <div class="fx">P(x) = p<sup>x</sup> · q<sup>1−x</sup></div>
+    <p class="fxnote">دالة التوزيع. P(x) = احتمال إن المتغير X يساوي x، و x إما 1 (نجاح) أو 0 (فشل).</p>
+    <div class="fx">P(1) = p &nbsp;&nbsp; , &nbsp;&nbsp; P(0) = q</div>
+    <p class="fxnote">لما تحط x = 1: p<sup>1</sup> × q<sup>0</sup> = p × 1 = p. ولما تحط x = 0: p<sup>0</sup> × q<sup>1</sup> = 1 × q = q.</p>
+    <div class="fxr">الوسط (التوقع) μ = p</div>
+    <div class="fxr">التباين σ² = p · q</div>
+    <div class="fxr">الانحراف المعياري σ = √(p · q)</div>
+    <p class="fxnote">لو طلبت الانحراف المعياري: تاخد جذر التباين. ما تسيبش التباين وتقول خلاص.</p>
+    <div class="tip">شرط برنولي: «الشيء وضده» — حاجتين بس متعاكستين (نجاح/رسوب، ذكر/أنثى). مفيش تالت، فلو قال «تلات احتمالات» يبقى غلط.</div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">مثال المحاضرة</span> p = 0.7 و q = 0.3</div>
+    <p class="qtext">أوجد دالة التوزيع، والوسط، والتباين، والانحراف المعياري.</p>
+    <ol class="steps">
+      <li>q = 1 − p = 1 − 0.7 = <b>0.3</b></li>
+      <li>دالة التوزيع: P(x) = <b>0.7<sup>x</sup> × 0.3<sup>1−x</sup></b></li>
+      <li>P(1) = 0.7<sup>1</sup> × 0.3<sup>0</sup> = 0.7 × 1 = <b>0.7</b></li>
+      <li>P(0) = 0.7<sup>0</sup> × 0.3<sup>1</sup> = 1 × 0.3 = <b>0.3</b></li>
+      <li>الوسط = p = <b>0.7</b></li>
+      <li>التباين = p × q = 0.7 × 0.3 = <b>0.21</b></li>
+      <li>الانحراف المعياري = √0.21 ≈ <b>0.458</b></li>
+    </ol>
+    <p class="note">دي نفس المسألة اللي قالت عليها «لو جت في الامتحان بتاخد درجتين»: دالة التوزيع + الوسط + التباين.</p>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 1</span></div>
+    <p class="qtext">في تجربة برنولي p = 0.4. أوجد دالة التوزيع، والوسط، والتباين، والانحراف المعياري.</p>
+    <button class="explain-link" onclick="tg('s1a',this)">عرض الشرح</button>
+    <div class="explain-body" id="s1a">
+      <p class="ans-line">الإجابة: q = 0.6، P(x) = 0.4<sup>x</sup> × 0.6<sup>1−x</sup>، الوسط = 0.4، التباين = 0.24، الانحراف المعياري ≈ 0.4899</p>
+      <ol class="steps">
+        <li>q = 1 − p = 1 − 0.4 = <b>0.6</b></li>
+        <li>دالة التوزيع: P(x) = <b>0.4<sup>x</sup> × 0.6<sup>1−x</sup></b></li>
+        <li>الوسط = p = <b>0.4</b></li>
+        <li>التباين = p × q = 0.4 × 0.6 = <b>0.24</b></li>
+        <li>الانحراف المعياري = √0.24 ≈ <b>0.4899</b></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 2</span></div>
+    <p class="qtext">في تجربة برنولي q = 0.25. أوجد p، والوسط، والتباين، والانحراف المعياري.</p>
+    <button class="explain-link" onclick="tg('s1b',this)">عرض الشرح</button>
+    <div class="explain-body" id="s1b">
+      <p class="ans-line">الإجابة: p = 0.75، الوسط = 0.75، التباين = 0.1875، الانحراف المعياري ≈ 0.4330</p>
+      <ol class="steps">
+        <li>p = 1 − q = 1 − 0.25 = <b>0.75</b></li>
+        <li>الوسط = p = <b>0.75</b></li>
+        <li>التباين = p × q = 0.75 × 0.25 = <b>0.1875</b></li>
+        <li>الانحراف المعياري = √0.1875 ≈ <b>0.4330</b></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 3</span> صح / غلط</div>
+    <p class="qtext">توزيع برنولي ممكن يعبّر عن ثلاثة متغيرات.</p>
+    <button class="explain-link" onclick="tg('s1c',this)">عرض الشرح</button>
+    <div class="explain-body" id="s1c">
+      <p class="ans-line">الإجابة: غلط</p>
+      <ol class="steps">
+        <li>برنولي مبني على «الشيء وضده»: نتيجتين بس متعاكستين.</li>
+        <li>ثلاثة احتمالات معناها مفيش ضد واحد، يبقى مش برنولي.</li>
+        <li>لو النجاح 0.7 يبقى الفشل 0.3 بس، مفيش احتمال تالت.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="p2">
+  <h2>2) التوزيع الطبيعي <small>«دي أهم حاجة عندي في التوزيع الطبيعي»</small></h2>
+
+  <div class="card">
+    <div class="lhead">الخمس نقط اللي بتيجي صح/غلط</div>
+    <div class="fxr">المنحنى متماثل حول محوره</div>
+    <p class="fxnote">نص المساحة على يمين المحور ونصها على شماله.</p>
+    <div class="fxr">المنحنى = منحنى الجرس</div>
+    <div class="fxr">المساحة تحت المنحنى = 1</div>
+    <div class="fxr">معامل الالتواء = 0</div>
+    <p class="fxnote">مفيش التواء موجب ولا سالب، لأن المنحنى متماثل.</p>
+    <div class="fxr">الوسط = الوسيط = المنوال</div>
+    <p class="fxnote">التلاتة بنفس القيمة، وده اللي بيسألوا عليه أكتر حاجة.</p>
+    <div class="tip">سلايد 24 (الرسمة الملونة) قالت عليها «أنا مش عايزاها» — مش داخلة.</div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">مثال المحاضرة</span> سؤالها على البورد</div>
+    <p class="qtext">«س موجب التواء، صح ولا غلط؟»</p>
+    <ol class="steps">
+      <li>الالتواء في التوزيع الطبيعي = <b>0</b> (متماثل).</li>
+      <li>يبقى «موجب التواء» <b>غلط</b>.</li>
+      <li>ولو قال «الوسط = الوسيط = المنوال» → <b>صح</b>.</li>
+      <li>ولو قال «المساحة تحت المنحنى = 1» → <b>صح</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 1</span> صح / غلط</div>
+    <p class="qtext">المنحنى الطبيعي متماثل، والمساحة اللي تحته تساوي 1.</p>
+    <button class="explain-link" onclick="tg('s2a',this)">عرض الشرح</button>
+    <div class="explain-body" id="s2a">
+      <p class="ans-line">الإجابة: صح</p>
+      <ol class="steps">
+        <li>التماثل: نص المساحة على كل ناحية من المحور.</li>
+        <li>المساحة الكلية تحت المنحنى = <b>1</b> دايمًا.</li>
+        <li>الحاجتين دول من الخمس نقط الأساسية في السلايد.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 2</span> اختيار من متعدد</div>
+    <p class="qtext">أي العبارات دي غلط عن التوزيع الطبيعي؟<br>(أ) متماثل &nbsp; (ب) معامل الالتواء = 0 &nbsp; (ج) الوسط أكبر من الوسيط &nbsp; (د) منحنى الجرس</p>
+    <button class="explain-link" onclick="tg('s2b',this)">عرض الشرح</button>
+    <div class="explain-body" id="s2b">
+      <p class="ans-line">الإجابة: (ج) الوسط أكبر من الوسيط</p>
+      <ol class="steps">
+        <li>الطبيعي متماثل، فالوسط = الوسيط = المنوال.</li>
+        <li>يبقى مفيش «الوسط أكبر من الوسيط» خالص.</li>
+        <li>(أ) و(ب) و(د) كلهم صح من الخمس نقط.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 3</span> صح / غلط</div>
+    <p class="qtext">في التوزيع الطبيعي: الوسط = الوسيط = المنوال.</p>
+    <button class="explain-link" onclick="tg('s2c',this)">عرض الشرح</button>
+    <div class="explain-body" id="s2c">
+      <p class="ans-line">الإجابة: صح</p>
+      <ol class="steps">
+        <li>المنحنى متماثل حول الوسط.</li>
+        <li>التماثل معناها القيمة اللي في النص هي الوسط والوسيط والمنوال مع بعض.</li>
+        <li>ودي «أهم حاجة» عندها في التوزيع الطبيعي.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="p3">
+  <h2>3) التوقع والتباين باستخدام الاحتمالات <small>«ده قانون التباين باستخدام الاحتمالات يتحفظ» — مثال 11 و12 و13 و15 و17 اللي حلتهم على البورد</small></h2>
+
+  <div class="card">
+    <div class="lhead">القانون</div>
+    <div class="fx">P(x) = تكرار القيمة ÷ مجموع التكرارات</div>
+    <p class="fxnote">بدل ما تكرر القيمة كذا مرة، خد تكرارها على العدد الكلي.</p>
+    <div class="fx">Σ P(x) = 1</div>
+    <div class="fxr">الوسط μ = Σ x · P(x)</div>
+    <p class="fxnote">كل قيمة × احتمالها، وبعدين تجمع.</p>
+    <div class="fxr">التباين σ² = Σ x² · P(x) − μ²</div>
+    <p class="fxnote">كل قيمة مربعة × احتمالها، تجمعهم، وتطرح منهم مربع الوسط.</p>
+    <div class="fxr">الانحراف المعياري σ = √σ²</div>
+    <div class="fxr">للتأكد: μ = Σ x ÷ n</div>
+    <p class="fxnote">لازم يطلع نفس الوسط. لو الرقمين مختلفين يبقى في حاجة غلط في الجمع.</p>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">مثال المحاضرة</span> القيم 11، 12، 13، 15، 17</div>
+    <p class="qtext">التكرارات: 11 مرة واحدة، 12 تلات مرات، 13 مرة، 15 مرتين، 17 مرة. أوجد الوسط والتباين والانحراف المعياري.</p>
+    <ol class="steps">
+      <li>مجموع التكرارات n = 1 + 3 + 1 + 2 + 1 = <b>8</b></li>
+      <li>احتمال 11 = 1/8 &nbsp;،&nbsp; احتمال 12 = 3/8 &nbsp;،&nbsp; احتمال 13 = 1/8 &nbsp;،&nbsp; احتمال 15 = 2/8 &nbsp;،&nbsp; احتمال 17 = 1/8</li>
+      <li>مجموع الاحتمالات = 1/8 + 3/8 + 1/8 + 2/8 + 1/8 = 8/8 = <b>1</b></li>
+      <li>Σ x · P(x) = 11×(1/8) + 12×(3/8) + 13×(1/8) + 15×(2/8) + 17×(1/8)</li>
+      <li>= 11/8 + 36/8 + 13/8 + 30/8 + 17/8</li>
+      <li>= 107/8 = <b>13.375</b> (ده الوسط)</li>
+      <li>تحقق: Σx ÷ n = 107 ÷ 8 = <b>13.375</b> — نفس الرقم ✓</li>
+      <li>Σ x² · P(x) = 121×(1/8) + 144×(3/8) + 169×(1/8) + 225×(2/8) + 289×(1/8)</li>
+      <li>= 121/8 + 432/8 + 169/8 + 450/8 + 289/8</li>
+      <li>= 1461/8 = <b>182.625</b></li>
+      <li>مربع الوسط = 13.375 × 13.375 = <b>178.890625</b></li>
+      <li>التباين = 182.625 − 178.890625 = <b>3.734375</b></li>
+      <li>الانحراف المعياري = √3.734375 ≈ <b>1.932</b></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 1</span></div>
+    <p class="qtext">القيم 2، 4، 6، 8 بتكرارات 1، 2، 1، 2. أوجد الوسط والتباين والانحراف المعياري.</p>
+    <button class="explain-link" onclick="tg('s3a',this)">عرض الشرح</button>
+    <div class="explain-body" id="s3a">
+      <p class="ans-line">الإجابة: الوسط = 5.333، التباين = 4.889، الانحراف المعياري ≈ 2.211</p>
+      <ol class="steps">
+        <li>n = 1 + 2 + 1 + 2 = <b>6</b></li>
+        <li>الاحتمالات: 2 → 1/6 &nbsp;،&nbsp; 4 → 2/6 &nbsp;،&nbsp; 6 → 1/6 &nbsp;،&nbsp; 8 → 2/6</li>
+        <li>مجموع الاحتمالات = 1/6 + 2/6 + 1/6 + 2/6 = 6/6 = <b>1</b></li>
+        <li>Σ x·P(x) = 2/6 + 8/6 + 6/6 + 16/6 = 32/6 = <b>5.333</b></li>
+        <li>Σ x²·P(x) = 4/6 + 32/6 + 36/6 + 128/6 = 200/6 = <b>33.333</b></li>
+        <li>مربع الوسط = 5.333 × 5.333 = <b>28.444</b></li>
+        <li>التباين = 33.333 − 28.444 = <b>4.889</b></li>
+        <li>الانحراف المعياري = √4.889 ≈ <b>2.211</b></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 2</span></div>
+    <p class="qtext">القيم 5، 10، 15 بتكرارات 2، 3، 5. أوجد الوسط والتباين والانحراف المعياري.</p>
+    <button class="explain-link" onclick="tg('s3b',this)">عرض الشرح</button>
+    <div class="explain-body" id="s3b">
+      <p class="ans-line">الإجابة: الوسط = 11.5، التباين = 15.25، الانحراف المعياري ≈ 3.905</p>
+      <ol class="steps">
+        <li>n = 2 + 3 + 5 = <b>10</b></li>
+        <li>الاحتمالات: 5 → 2/10 &nbsp;،&nbsp; 10 → 3/10 &nbsp;،&nbsp; 15 → 5/10</li>
+        <li>Σ x·P(x) = 10/10 + 30/10 + 75/10 = 115/10 = <b>11.5</b></li>
+        <li>Σ x²·P(x) = 50/10 + 300/10 + 1125/10 = 1475/10 = <b>147.5</b></li>
+        <li>مربع الوسط = 11.5 × 11.5 = <b>132.25</b></li>
+        <li>التباين = 147.5 − 132.25 = <b>15.25</b></li>
+        <li>الانحراف المعياري = √15.25 ≈ <b>3.905</b></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 3</span> صح / غلط</div>
+    <p class="qtext">الوسط المحسوب بالاحتمالات لازم يطلع نفس مجموع x على n.</p>
+    <button class="explain-link" onclick="tg('s3c',this)">عرض الشرح</button>
+    <div class="explain-body" id="s3c">
+      <p class="ans-line">الإجابة: صح</p>
+      <ol class="steps">
+        <li>الوسط بالاحتمالات = Σ x·P(x)، والوسط العادي = Σx ÷ n.</li>
+        <li>P(x) هو تكرار القيمة على n، فالاتنين نفس الحساب.</li>
+        <li>عشان كده بتستخدمه للتأكد: لو الرقمين مختلفين يبقى في جمع غلط.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="p4">
+  <h2>4) مسألة Y = a − bX <small>«فاضل المسألة اللي زميلكوا بيسأل عليها» — حلت مثال 3 − 2X</small></h2>
+
+  <div class="card">
+    <div class="lhead">القانون</div>
+    <div class="fx">E(Y) = E(a − bX) = a − b · E(X) = a − b·p</div>
+    <p class="fxnote">التوقع بيتوزع: توقع الثابت هو الثابت نفسه، والـ b بتخرج زي ما هي.</p>
+    <div class="fx">V(Y) = V(a − bX) = b² · V(X) = b² · p · q</div>
+    <p class="fxnote">تباين الثابت = 0، والمعامل بيخرج من التباين مربّع.</p>
+    <div class="fx">V(a) = 0</div>
+    <p class="fxnote">لأن تباين أي ثابت = a² − a² = 0.</p>
+    <div class="fx">V(bX) = b² · V(X)</div>
+    <p class="fxnote">ودي الفكرة اللي شدّدت عليها: في التوقع المعامل يخرج زي ما هو، وفي التباين يخرج مربّع.</p>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">مثال المحاضرة</span> Y = 3 − 2X</div>
+    <p class="qtext">باستخدام توزيع برنولي، أوجد التوقع والتباين للمتغير Y = 3 − 2X.</p>
+    <ol class="steps">
+      <li>E(Y) = E(3 − 2X) = E(3) − 2·E(X)</li>
+      <li>E(3) = <b>3</b> (توقع الثابت هو الثابت)</li>
+      <li>E(X) = p (في برنولي)</li>
+      <li>E(Y) = <b>3 − 2p</b></li>
+      <li>V(Y) = V(3 − 2X) = V(3) + V(2X)</li>
+      <li>V(3) = <b>0</b></li>
+      <li>V(2X) = 2² · V(X) = 4 · pq</li>
+      <li>V(Y) = <b>4pq</b></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 1</span></div>
+    <p class="qtext">Y = 5 − 3X، و X برنولي بـ p = 0.4. أوجد E(Y) و V(Y) والانحراف المعياري.</p>
+    <button class="explain-link" onclick="tg('s4a',this)">عرض الشرح</button>
+    <div class="explain-body" id="s4a">
+      <p class="ans-line">الإجابة: E(Y) = 3.8، V(Y) = 2.16، الانحراف المعياري ≈ 1.4697</p>
+      <ol class="steps">
+        <li>q = 1 − 0.4 = <b>0.6</b></li>
+        <li>V(X) = p·q = 0.4 × 0.6 = <b>0.24</b></li>
+        <li>E(Y) = 5 − 3 × 0.4 = 5 − 1.2 = <b>3.8</b></li>
+        <li>V(Y) = 3² × 0.24 = 9 × 0.24 = <b>2.16</b></li>
+        <li>الانحراف المعياري = √2.16 ≈ <b>1.4697</b></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 2</span></div>
+    <p class="qtext">Y = 10 − 0.5X، و X برنولي بـ p = 0.6. أوجد E(Y) و V(Y).</p>
+    <button class="explain-link" onclick="tg('s4b',this)">عرض الشرح</button>
+    <div class="explain-body" id="s4b">
+      <p class="ans-line">الإجابة: E(Y) = 9.7، V(Y) = 0.06</p>
+      <ol class="steps">
+        <li>q = 1 − 0.6 = <b>0.4</b></li>
+        <li>V(X) = 0.6 × 0.4 = <b>0.24</b></li>
+        <li>E(Y) = 10 − 0.5 × 0.6 = 10 − 0.3 = <b>9.7</b></li>
+        <li>V(Y) = (0.5)² × 0.24 = 0.25 × 0.24 = <b>0.06</b></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 3</span> صح / غلط</div>
+    <p class="qtext">تباين Y = a − bX يساوي b · p · q.</p>
+    <button class="explain-link" onclick="tg('s4c',this)">عرض الشرح</button>
+    <div class="explain-body" id="s4c">
+      <p class="ans-line">الإجابة: غلط</p>
+      <ol class="steps">
+        <li>المعامل في التباين بيخرج <b>مربّع</b>، مش زي ما هو.</li>
+        <li>يبقى V(Y) = b² · p · q.</li>
+        <li>في التوقع بس هو اللي يخرج زي ما هو: E(Y) = a − b·p.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="p5">
+  <h2>5) مجموع الاحتمالات = 1 <small>رجعت لها أكتر من 5 مرات، وبنيت عليها سؤال صح/غلط</small></h2>
+
+  <div class="card">
+    <div class="lhead">القانون</div>
+    <div class="fx">Σ P(x) = 1</div>
+    <p class="fxnote">مجموع احتمالات كل عناصر فضاء العينة لازم يساوي 1 بالظبط.</p>
+    <div class="fx">0 ≤ P(x) ≤ 1</div>
+    <p class="fxnote">أي احتمال لوحده بين صفر وواحد (أصغر من أو يساوي 1).</p>
+    <div class="tip">الصيغ اللي بتتسأل: «ΣP = 1» صح &nbsp;|&nbsp; «ΣP = 2» غلط &nbsp;|&nbsp; «ΣP أصغر من 1» غلط &nbsp;|&nbsp; «احتمال عنصر واحد أصغر من أو يساوي 1» صح.</div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">مثال المحاضرة 1</span> الصندوق</div>
+    <p class="qtext">صندوق فيه 12 كورة: 5 حمرا، 3 خضرا، 4 سودا. أثبت إن مجموع الاحتمالات = 1.</p>
+    <ol class="steps">
+      <li>احتمال الأحمر = 5/12</li>
+      <li>احتمال الأخضر = 3/12</li>
+      <li>احتمال الأسود = 4/12</li>
+      <li>المجموع = (5 + 3 + 4) ÷ 12 = 12/12 = <b>1</b></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">مثال المحاضرة 2</span> فضاء العينة {0، 1، 2، 3، 4، 5، 6}</div>
+    <p class="qtext">7 عناصر. أوجد: احتمال الزوجي، والفردي، وأكبر من 2، وأكبر من صفر، وأقل من 2، وأقل من أو يساوي 2.</p>
+    <ol class="steps">
+      <li>الزوجي = {2، 4، 6} → <b>3/7</b> (الزيرو ما حدش يحسبه من الزوجي، الزوجي بيبدأ من 2)</li>
+      <li>الفردي = {1، 3، 5} → <b>3/7</b></li>
+      <li>أكبر من 2 = {3، 4، 5، 6} → <b>4/7</b></li>
+      <li>أكبر من صفر = {1، 2، 3، 4، 5، 6} → <b>6/7</b></li>
+      <li>أقل من 2 = {0، 1} → <b>2/7</b></li>
+      <li>أقل من أو يساوي 2 = {0، 1، 2} → <b>3/7</b></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">مثال المحاضرة 3</span> قطعة نقود 3 مرات</div>
+    <p class="qtext">X = عدد مرات ظهور الصورة. أوجد التوزيع الاحتمالي وأثبت إن المجموع = 1.</p>
+    <ol class="steps">
+      <li>عدد نواتج فضاء العينة = 2³ = <b>8</b></li>
+      <li>X = 0 (ولا صورة) ظهرت مرة واحدة → <b>1/8</b></li>
+      <li>X = 1 ظهرت 3 مرات → <b>3/8</b></li>
+      <li>X = 2 ظهرت 3 مرات → <b>3/8</b></li>
+      <li>X = 3 ظهرت مرة واحدة → <b>1/8</b></li>
+      <li>المجموع = 1/8 + 3/8 + 3/8 + 1/8 = 8/8 = <b>1</b></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 1</span></div>
+    <p class="qtext">حجر نرد مرة واحدة. أوجد احتمال العدد الفردي، واحتمال الزوجي، ومجموعهم.</p>
+    <button class="explain-link" onclick="tg('s5a',this)">عرض الشرح</button>
+    <div class="explain-body" id="s5a">
+      <p class="ans-line">الإجابة: الفردي = 3/6، الزوجي = 3/6، المجموع = 1</p>
+      <ol class="steps">
+        <li>الفردي = {1، 3، 5} → <b>3/6</b></li>
+        <li>الزوجي = {2، 4، 6} → <b>3/6</b></li>
+        <li>المجموع = 3/6 + 3/6 = 6/6 = <b>1</b></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 2</span></div>
+    <p class="qtext">صندوق فيه 10 كرات: 6 حمرا، 3 زرقا، 1 صفرا. أثبت إن مجموع الاحتمالات = 1، وأوجد احتمال الأصفر.</p>
+    <button class="explain-link" onclick="tg('s5b',this)">عرض الشرح</button>
+    <div class="explain-body" id="s5b">
+      <p class="ans-line">الإجابة: 6/10 + 3/10 + 1/10 = 10/10 = 1، واحتمال الأصفر = 1/10 = 0.1</p>
+      <ol class="steps">
+        <li>احتمال الأحمر = 6/10</li>
+        <li>احتمال الأزرق = 3/10</li>
+        <li>احتمال الأصفر = 1/10</li>
+        <li>المجموع = 10/10 = <b>1</b></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 3</span> صح / غلط</div>
+    <p class="qtext">مجموع احتمالات فضاء العينة ممكن يساوي 2.</p>
+    <button class="explain-link" onclick="tg('s5c',this)">عرض الشرح</button>
+    <div class="explain-body" id="s5c">
+      <p class="ans-line">الإجابة: غلط</p>
+      <ol class="steps">
+        <li>المجموع لازم يساوي <b>1</b> بالظبط.</li>
+        <li>«أكبر من 1» أو «أصغر من 1» الاتنين غلط.</li>
+        <li>اللي ينفع أصغر من أو يساوي 1 هو <b>احتمال عنصر واحد</b>، مش المجموع.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="p6">
+  <h2>6) الاحتمالات الأساسية <small>فضاء العينة m<sup>n</sup>، مع/بدون إرجاع، الاتحاد والتقاطع والمكمل، والشرطي</small></h2>
+
+  <div class="card">
+    <div class="lhead">القوانين</div>
+    <div class="fxr">عدد نواتج فضاء العينة = m<sup>n</sup></div>
+    <p class="fxnote">m = عدد النواتج في المرة الواحدة، n = عدد المرات. مش m × n.</p>
+    <div class="fxr">احتمال الحدث = عدد النواتج الملائمة ÷ عدد نواتج فضاء العينة</div>
+    <div class="fxr">«أو» = اتحاد: P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</div>
+    <p class="fxnote">كلمة «أو» في المسألة معناها اتحاد، وبعد ما تجمع لازم تشيل التقاطع.</p>
+    <div class="fxr">«و» = تقاطع: P(A ∩ B)</div>
+    <p class="fxnote">التقاطع ملهاش قانون لوحدها، بتتجاب من العناصر المشتركة أو من قانون المشروط.</p>
+    <div class="fxr">«عدم» = مكمل: P(A′) = 1 − P(A)</div>
+    <div class="fxr">الشرطي: P(A | B) = P(A ∩ B) ÷ P(B)</div>
+    <p class="fxnote">A | B معناها احتمال A بشرط إن B حصل. المقام دايمًا احتمال الشرط.</p>
+    <div class="fxr">مع الإرجاع: المقام ما بيتغيرش (12 ثم 12)</div>
+    <div class="fxr">بدون إرجاع: المقام بيقل (12 ثم 11)</div>
+    <p class="fxnote">ولو سحبت نفس اللون بدون إرجاع، البسط بيقل كمان (3 ثم 2)؛ ولو لون تاني، البسط بيفضل زي ما هو.</p>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">مثال المحاضرة 1</span> عدد النواتج</div>
+    <p class="qtext">أوجد عدد نواتج فضاء العينة: قطعة نقود 5 مرات، وحجر نرد 3 مرات.</p>
+    <ol class="steps">
+      <li>قطعة نقود مرة: 2 = 2<sup>1</sup>، مرتين: 4 = 2<sup>2</sup>، 3 مرات: 8 = 2<sup>3</sup></li>
+      <li>5 مرات = 2<sup>5</sup> = <b>32</b></li>
+      <li>6 مرات = 2<sup>6</sup> = <b>64</b></li>
+      <li>نرد مرة: 6، مرتين = 6<sup>2</sup> = <b>36</b> (مش 2<sup>6</sup> = 64)</li>
+      <li>نرد 3 مرات = 6<sup>3</sup> = <b>216</b> (الفخ: 18 أو 6 × 3 — الاتنين غلط)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">مثال المحاضرة 2</span> مع / بدون إرجاع</div>
+    <p class="qtext">نفس الصندوق: 12 كورة (5 حمرا، 3 خضرا، 4 سودا). سحبنا كورة، وبعدين كورة تانية.</p>
+    <ol class="steps">
+      <li>مع الإرجاع، خضرا ثم خضرا = 3/12 × 3/12 = 9/144 = <b>1/16</b> = 0.0625</li>
+      <li>بدون إرجاع، خضرا ثم خضرا = 3/12 × 2/11 = 6/132 = <b>1/22</b> ≈ 0.0455</li>
+      <li>بدون إرجاع، خضرا ثم زرقا = 3/12 × 4/11 = 12/132 = <b>1/11</b> ≈ 0.0909</li>
+      <li>لو الأول كان زرقا بدون إرجاع، احتمال زرقا تانية = <b>3/11</b> (لأن الزرقا بقت 3 من 11)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">مثال المحاضرة 3</span> البطاقات 4 و5 و6 (قالب المسألة)</div>
+    <p class="qtext">صندوق فيه 3 بطاقات مرقمة 4، 5، 6. سحبت بطاقتين مع الإرجاع. A = القيمة المطلقة للفرق تساوي 1، B = أكبر الرقمين يساوي 5. أوجد P(A أو B).</p>
+    <ol class="steps">
+      <li>عدد نواتج فضاء العينة = 3<sup>2</sup> = <b>9</b></li>
+      <li>فضاء العينة: (4,4) (5,4) (6,4) (4,5) (5,5) (6,5) (4,6) (5,6) (6,6)</li>
+      <li>A (الفرق = 1): (4,5) (5,4) (5,6) (6,5) → <b>4/9</b></li>
+      <li>B (أكبر الرقمين = 5): (4,5) (5,4) (5,5) → <b>3/9</b></li>
+      <li>التقاطع A ∩ B: (4,5) (5,4) → <b>2/9</b></li>
+      <li>P(A ∪ B) = 4/9 + 3/9 − 2/9 = <b>5/9</b></li>
+    </ol>
+    <p class="note">(5,5) بتدخل في B لأن أكبر الرقمين 5، بس مش بتدخل في A لأن الفرق صفر.</p>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">مثال المحاضرة 4</span> الشرطي</div>
+    <p class="qtext">بطاقات مرقمة من 1 لـ 10. A = الرقم يقبل القسمة على 3، B = الرقم فردي. أوجد P(A | B).</p>
+    <ol class="steps">
+      <li>عدد البطاقات = <b>10</b></li>
+      <li>A = {3، 6، 9} → P(A) = <b>3/10</b></li>
+      <li>B = {1، 3، 5، 7، 9} → P(B) = <b>5/10</b></li>
+      <li>A ∩ B = {3، 9} → <b>2/10</b></li>
+      <li>P(A | B) = (2/10) ÷ (5/10) = <b>2/5</b> = 0.4</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">مثال المحاضرة 5</span> اللاعبين التلاتة</div>
+    <p class="qtext">ثلاثة لاعبين A و B و C. احتمال فوز A ضعف احتمال فوز B، واحتمال فوز C ثلاثة أمثال احتمال فوز B. أوجد احتمال فوز كل لاعب.</p>
+    <ol class="steps">
+      <li>P(A) = 2·P(B)</li>
+      <li>P(C) = 3·P(B)</li>
+      <li>المجموع = P(A) + P(B) + P(C) = 2P(B) + P(B) + 3P(B) = <b>6·P(B)</b></li>
+      <li>6·P(B) = 1 → P(B) = <b>1/6</b></li>
+      <li>P(A) = 2 × 1/6 = <b>2/6 = 1/3</b></li>
+      <li>P(C) = 3 × 1/6 = <b>3/6 = 1/2</b></li>
+      <li>تحقق: 2/6 + 1/6 + 3/6 = 6/6 = <b>1</b> ✓</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 1</span></div>
+    <p class="qtext">حجر نرد رمي مرتين. أوجد عدد نواتج فضاء العينة، واحتمال إن مجموع الرقمين = 7.</p>
+    <button class="explain-link" onclick="tg('s6a',this)">عرض الشرح</button>
+    <div class="explain-body" id="s6a">
+      <p class="ans-line">الإجابة: عدد النواتج = 36، والاحتمال = 6/36 = 1/6</p>
+      <ol class="steps">
+        <li>عدد النواتج = 6<sup>2</sup> = <b>36</b></li>
+        <li>النواتج اللي مجموعها 7: (1,6) (2,5) (3,4) (4,3) (5,2) (6,1) = <b>6</b></li>
+        <li>الاحتمال = 6 ÷ 36 = <b>1/6</b> ≈ 0.167</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 2</span></div>
+    <p class="qtext">صندوق فيه 10 كرات: 6 حمرا و4 زرقا. سحبت كرتين بدون إرجاع. أوجد احتمال إن الاتنين حمرا.</p>
+    <button class="explain-link" onclick="tg('s6b',this)">عرض الشرح</button>
+    <div class="explain-body" id="s6b">
+      <p class="ans-line">الإجابة: 6/10 × 5/9 = 30/90 = 1/3</p>
+      <ol class="steps">
+        <li>احتمال حمرا في السحبة الأولى = 6/10</li>
+        <li>بدون إرجاع: الحمرا بقت 5 والكلي بقى 9 → 5/9</li>
+        <li>الاحتمال = 6/10 × 5/9 = 30/90 = <b>1/3</b> ≈ 0.333</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 3</span></div>
+    <p class="qtext">بطاقات مرقمة من 1 لـ 10. A = الرقم يقبل القسمة على 3، B = الرقم فردي. أوجد P(A أو B).</p>
+    <button class="explain-link" onclick="tg('s6c',this)">عرض الشرح</button>
+    <div class="explain-body" id="s6c">
+      <p class="ans-line">الإجابة: 3/10 + 5/10 − 2/10 = 6/10 = 0.6</p>
+      <ol class="steps">
+        <li>P(A) = 3/10 (اللي هي 3 و6 و9)</li>
+        <li>P(B) = 5/10 (اللي هي 1 و3 و5 و7 و9)</li>
+        <li>P(A ∩ B) = 2/10 (اللي هي 3 و9)</li>
+        <li>P(A ∪ B) = 3/10 + 5/10 − 2/10 = <b>6/10</b> = 0.6</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="p7">
+  <h2>7) الارتباط المتعدد <small>«وده السؤال ده بيجي كتير أوي»</small></h2>
+
+  <div class="card">
+    <div class="lhead">القانون</div>
+    <div class="fxr">الارتباط المتعدد: بين 0 و 1</div>
+    <p class="fxnote">مش بين −1 و+1، لأن فيه جذر تربيعي فمينفعش يطلع سالب.</p>
+    <div class="fxr">الارتباط الخطي (بيرسون): بين −1 و +1</div>
+    <div class="fxr">الارتباط الجزئي: بين −1 و +1</div>
+    <p class="fxnote">الجزئي = علاقة متغيرين مع استبعاد التالت (الأول بالثاني مع استبعاد الثالث، وهكذا).</p>
+    <div class="fxr">المتعدد = متغير واحد مع أكتر من متغير مع بعض</div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">مثال المحاضرة</span> السؤال اللي بتقول عليه</div>
+    <p class="qtext">«الارتباط المتعدد بين −1 و +1» — صح ولا غلط؟</p>
+    <ol class="steps">
+      <li>الارتباط المتعدد فيه <b>جذر تربيعي</b> في حسابه.</li>
+      <li>الجذر مبيطلعش سالب، فالحد الأدنى <b>0</b>.</li>
+      <li>يبقى المتعدد بين <b>0 و 1</b>، والسؤال <b>غلط</b>.</li>
+      <li>إنما الخطي والجزئي بين −1 و +1 → صح.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 1</span> صح / غلط</div>
+    <p class="qtext">معامل الارتباط المتعدد بين 0 و 1.</p>
+    <button class="explain-link" onclick="tg('s7a',this)">عرض الشرح</button>
+    <div class="explain-body" id="s7a">
+      <p class="ans-line">الإجابة: صح</p>
+      <ol class="steps">
+        <li>المتعدد بيتبني على جذر تربيعي.</li>
+        <li>الجذر مبيطلعش سالب، فالمدى من 0 لـ 1.</li>
+        <li>والسؤال ده اللي قالت عليه «بيجي كتير أوي».</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 2</span> اختيار من متعدد</div>
+    <p class="qtext">أي واحد من دول مداه من −1 إلى +1؟<br>(أ) الارتباط المتعدد &nbsp; (ب) الارتباط الخطي &nbsp; (ج) الاتنين &nbsp; (د) ولا واحد</p>
+    <button class="explain-link" onclick="tg('s7b',this)">عرض الشرح</button>
+    <div class="explain-body" id="s7b">
+      <p class="ans-line">الإجابة: (ب) الارتباط الخطي</p>
+      <ol class="steps">
+        <li>الخطي (بيرسون) بين −1 و +1.</li>
+        <li>المتعدد بين 0 و 1، يبقى (أ) و(ج) غلط.</li>
+        <li>الجزئي كمان بين −1 و +1، بس هو مش من الخيارات.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead"><span class="qno">تدريب 3</span> صح / غلط</div>
+    <p class="qtext">الارتباط الجزئي ممكن يكون سالب.</p>
+    <button class="explain-link" onclick="tg('s7c',this)">عرض الشرح</button>
+    <div class="explain-body" id="s7c">
+      <p class="ans-line">الإجابة: صح</p>
+      <ol class="steps">
+        <li>الجزئي مداه بين −1 و +1.</li>
+        <li>يبقى ينفع يكون سالب (علاقة عكسية) أو موجب (طردية).</li>
+        <li>اللي مينفعش يكون سالب هو <b>المتعدد</b> بس.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+  <div class="foot">
+    <p>الصفحة دي من تسجيل محاضرة مراجعة الإحصاء (71 دقيقة). القوانين والأمثلة كلها من كلام الدكتورة على البورد، والمسائل اللي تحت «تدريب» محسوبة بنفس القوانين دي.</p>
+    <p>مش داخلة: بواسون وذات الحدين (قالت إنها لغتهم)، وسلايد 24 (الرسمة الملونة). والفرضيات جاية اختياري مش مقالي.</p>
+    <p><a href="index.html">بنك الأسئلة</a> &nbsp;·&nbsp; <a href="review-bank.html">بنك أسئلة المراجعة</a> &nbsp;·&nbsp; <a href="review-sources.html">مصادر الأسئلة</a></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('themeBtn');
+  function set(t){document.documentElement.dataset.theme=t;btn.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('revTheme',t)}catch(e){}}
+  set((function(){try{return localStorage.getItem('revTheme')}catch(e){return null}})()||'light');
+  btn.onclick=function(){set(document.documentElement.dataset.theme==='dark'?'light':'dark')};
+
+  var seg=document.getElementById('seg');
+  function show(id){
+    document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===id)});
+    seg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===id)});
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  seg.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    show(b.dataset.t);
+    try{history.replaceState(null,'','#'+b.dataset.t)}catch(err){}
+  });
+  if(location.hash && document.getElementById(location.hash.slice(1))) show(location.hash.slice(1));
+})();
+function tg(id,el){
+  var d=document.getElementById(id); if(!d) return;
+  var open=d.classList.toggle('on');
+  if(el) el.textContent=open?'إخفاء الشرح':'عرض الشرح';
+}
+</script>
+</body>
+</html>
